@@ -60,12 +60,11 @@ Return ONLY a valid JSON object with the following structure (no markdown, no co
     const response = await result.response;
     const text = response.text();
     
-    // Clean up potential markdown formatting if the model adds it
+  
     const jsonString = text.replace(/```json/g, "").replace(/```/g, "").trim();
     
     const parsed = JSON.parse(jsonString);
-    
-    // Ensure score is a number and within bounds
+  
     const score = Math.min(100, Math.max(0, Number(parsed.score) || 0));
 
     return {
@@ -80,7 +79,7 @@ Return ONLY a valid JSON object with the following structure (no markdown, no co
     };
   } catch (error) {
     console.error("AI Review Error:", error);
-    // Fallback in case of error
+   
     return {
       score: 0,
       feedback: {
